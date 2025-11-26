@@ -1,0 +1,6 @@
+@CrmLeanXApi_HostAddress = http://localhost:5038
+
+GET {{CrmLeanXApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
