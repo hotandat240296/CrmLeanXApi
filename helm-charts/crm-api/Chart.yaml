@@ -1,0 +1,15 @@
+apiVersion: v2
+name: crm-api
+description: A Helm chart for Beach Chairs API
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+keywords:
+  - idea
+  - crm-api
+home: https://crm.api.iotsystem-vn.com
+sources:
+  - https://github.com/hotandat240296/CrmLeanXApi
+maintainers:
+  - name: Idea Team
+    email: admin@ideagroup.com

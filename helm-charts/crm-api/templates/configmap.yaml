@@ -1,0 +1,11 @@
+{{- if .Values.config }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "crm-api.fullname" . }}-config
+  namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "crm-api.labels" . | nindent 4 }}
+data:
+  {{- toYaml .Values.config | nindent 2 }}
+{{- end }}
