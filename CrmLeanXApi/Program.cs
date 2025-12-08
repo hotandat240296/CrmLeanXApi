@@ -1,12 +1,13 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using CrmLeanXApi.Data;
+using CrmLeanXApi.Models;
+using CrmLeanXApi.Models.Seed;
+using CrmLeanXApi.Services.Auth;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
-using Microsoft.IdentityModel.Tokens;
-using CrmLeanXApi.Data;
-using CrmLeanXApi.Models;
-using CrmLeanXApi.Services.Auth;
-using CrmLeanXApi.Models.Seed;
 
 var builder = WebApplication.CreateBuilder(args);
 var config = builder.Configuration;
@@ -75,6 +76,8 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
+builder.Services.AddHealthChecks();
+
 // Services
 builder.Services.AddScoped<IAuthService, AuthService>();
 
@@ -101,6 +104,7 @@ using (var scope = app.Services.CreateScope())
     await SeedData.Initialize(scope.ServiceProvider);
 }
 
+app.MapHealthChecks("/health");
 
 app.UseCors("AllowAll");
 app.UseAuthentication();
@@ -111,3 +115,5 @@ app.UseSwaggerUI();
 
 app.MapControllers();
 app.Run();
+
+
